@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+class Transport {
+protected:
+ float distance, fare;
+public:
+ Transport(float d) {
+ distance = d;
+ fare = 0;
+ }
+ virtual void calculateFare() {
+ fare = 0;
+ }
+ void displayFare() {
+ cout << "Total Fare: Rs. " << fare << endl;
+ }
+};
+class Bus : public Transport {
+public:
+ Bus(float d) : Transport(d) {}
+ void calculateFare() {
+ fare = distance * 2;
+ }
+};
+class Taxi : public Transport {
+public:
+ Taxi(float d) : Transport(d) {}
+ void calculateFare() {
+ fare = distance * 10 + 50;
+ }
+};
+class Auto : public Transport {
+public:
+ Auto(float d) : Transport(d) {}
+ void calculateFare() {
+ fare = distance * 5 + 30;
+ }
+};
+int main() {
+ int choice;
+ float distance;
+ cout << "1. Bus\n2. Taxi\n3. Auto\n";
+ cout << "Enter your choice: ";
+ cin >> choice;
+ cout << "Enter distance: ";
+ cin >> distance;
+ Transport* t;
+ if (choice == 1)
+ t = new Bus(distance);
+ else if (choice == 2)
+ t = new Taxi(distance);
+ else if (choice == 3)
+ t = new Auto(distance);
+ else {
+ cout << "Invalid choice";
+ return 0;
+ }
+ t->calculateFare();
+ t->displayFare();
+ delete t;
+ return 0;
+}
